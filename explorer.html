@@ -106,54 +106,18 @@
     .exp-training .exp-soon-section > p { color:rgba(248,240,221,.82); }
     .exp-training .exp-soon-tile { color:rgba(248,240,221,.62); border-color:rgba(217,168,105,.35); }
     .exp-training .exp-soon-icon { color:var(--ochre-light); opacity:.9; }
-    /* Regimen tiles: videos + posts, alternating */
-    .exp-reg-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin:48px auto 0; width:min(1180px,100%); }
-    .exp-reg-tile {
-      display:flex; flex-direction:column; text-align:left; cursor:pointer;
-      background:rgba(13,10,7,.58); border:1px solid rgba(217,168,105,.28);
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-      transition:border-color .3s ease, transform .4s var(--ease), background .3s ease;
-    }
-    .exp-reg-tile:focus-visible { outline:2px solid var(--ochre-light); outline-offset:3px; }
-    .exp-reg-media { position:relative; aspect-ratio:16/9; overflow:hidden; background:#000; }
-    .exp-reg-media img { width:100%; height:100%; object-fit:cover; filter:saturate(.82) sepia(.06) brightness(.82); transition:transform .6s var(--ease), filter .4s ease; }
-    .exp-reg-media .exp-play { width:48px; height:48px; }
-    .exp-reg-media .exp-play::after { border-width:7px 0 7px 11px; margin-left:3px; }
-    .exp-reg-quote {
-      display:flex; align-items:center; justify-content:center; padding:18px 22px;
-      background:linear-gradient(160deg, var(--paper-light) 0%, var(--paper) 100%);
-      font-family:var(--serif); font-style:italic; font-weight:500; font-size:1.22rem; line-height:1.3;
-      color:var(--ochre); text-align:center;
-    }
-    .exp-reg-body { display:flex; flex:1; flex-direction:column; gap:8px; padding:18px 18px 20px; }
-    .exp-reg-kind {
-      display:inline-flex; align-items:center; gap:7px;
-      font-family:var(--display); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ochre-light);
-    }
-    .exp-reg-kind svg { width:13px; height:13px; }
-    .exp-reg-body h3 { font-size:1.16rem; line-height:1.28; color:#f8f0dd; transition:color .3s ease; }
-    .exp-reg-body p { font-size:.98rem; line-height:1.45; color:rgba(248,240,221,.72); }
-    .exp-reg-action {
-      margin-top:auto; padding-top:12px; display:flex; justify-content:space-between; align-items:center;
-      font-family:var(--display); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:#f8f0dd;
-    }
-    .exp-reg-action span:last-child { color:var(--ochre-light); transition:transform .25s ease; }
-    @media (hover:hover) {
-      .exp-reg-tile:hover { border-color:rgba(217,168,105,.6); background:rgba(13,10,7,.7); transform:translateY(-3px); }
-      .exp-reg-tile:hover .exp-reg-media img { transform:scale(1.045); filter:saturate(.92) brightness(.92); }
-      .exp-reg-tile:hover .exp-play { transform:scale(1.08); background:#fff; }
-      .exp-reg-tile:hover h3 { color:var(--ochre-light); }
-      .exp-reg-tile:hover .exp-reg-action span:last-child { transform:translateX(4px); }
-    }
+    /* Regimen cards: the site's standard .exp-card, 4 across (video, post, video, post) */
+    .exp-card-grid.exp-reg-grid { grid-template-columns:repeat(4,minmax(0,1fr)); margin:48px auto 0; text-align:left; }
+    .exp-card-watch--read .exp-card-watch-icon::after { display:none; }
+    .exp-card-watch--read .exp-card-watch-icon svg { width:12px; height:12px; color:var(--ochre); transition:color .3s ease; }
+    @media (hover:hover) { .exp-card:hover .exp-card-watch--read .exp-card-watch-icon svg { color:#fff; } }
     .exp-tree-modal-desc .exp-tree-modal-source { margin-top:1.6em; padding-top:1.1em; border-top:1px solid var(--line); font-size:1rem; color:var(--muted); }
     .exp-tree-modal-desc .exp-tree-modal-source a { color:var(--ochre); text-decoration:underline; text-underline-offset:3px; }
     .exp-tree-modal-dialog.is-post { width:min(680px,100%); }
     .exp-tree-modal-dialog.is-post .exp-tree-modal-body { padding-top:clamp(56px,7vw,72px); }
-    @media (max-width:1080px) { .exp-reg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:1080px) { .exp-card-grid.exp-reg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:760px) {
-      .exp-reg-grid { grid-template-columns:1fr; gap:14px; margin-top:34px; }
-      .exp-reg-body p { font-size:1.08rem; }
-      .exp-reg-quote { aspect-ratio:auto; padding:34px 22px; }
+      .exp-card-grid.exp-reg-grid { margin-top:34px; }
       .exp-soon-grid { grid-template-columns:1fr; gap:12px; margin-top:32px; }
       .exp-soon-tile { aspect-ratio:auto; flex-direction:row; padding:16px 18px; }
       .exp-soon-section > p { font-size:1.16rem; }
@@ -519,7 +483,7 @@
     .exp-card--soon:hover .exp-card-watch-icon { background:transparent; }
     .exp-card-watch.is-soon .exp-card-watch-icon svg { width:12px; height:12px; }
     @media (max-width:980px) { .exp-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (max-width:620px) { .exp-card-grid { grid-template-columns:1fr; } }
+    @media (max-width:620px) { .exp-card-grid, .exp-card-grid.exp-reg-grid { grid-template-columns:1fr; } }
 
     /* ===== Rotating tabs ===== */
     .exp-tabs { display:flex; flex-wrap:wrap; gap:32px; margin-bottom:34px; border-bottom:1px solid var(--line); }
@@ -1175,41 +1139,37 @@
           <h2 id="trainingRegimenTitle" class="text-reveal">Spiritual Training Regimen</h2>
           <p class="text-reveal">A structured practice for building presence, discipline, and inner steadiness — the way you'd train a muscle. Start with one practice, give it time, and discover what works for you.</p>
         </div>
-        <div class="exp-reg-grid">
-          <div class="exp-reg-tile exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Play: Your Spirit Doesn&rsquo;t Get Stronger. So What Does?" data-youtube="7XL8yWVfOyU" data-eyebrow="Spiritual Training Regimen · Video" data-title="Your Spirit Doesn&rsquo;t Get Stronger. So What Does?" data-desc="We train our minds and bodies, but how much time do we spend developing our connection to spirit?||Your spirit isn&rsquo;t something you make stronger. It&rsquo;s something you learn to access more deeply.||You don&rsquo;t need an elaborate routine. Start with one practice, give it time, and discover what works for you.">
-            <div class="exp-reg-media"><img src="https://img.youtube.com/vi/7XL8yWVfOyU/hqdefault.jpg" alt="" loading="lazy"><span class="exp-play" aria-hidden="true"></span></div>
-            <div class="exp-reg-body">
-              <span class="exp-reg-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg>Video · 11 min</span>
+        <div class="exp-card-grid exp-reg-grid">
+          <div class="exp-card exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Play: Your Spirit Doesn&rsquo;t Get Stronger. So What Does?" data-youtube="7XL8yWVfOyU" data-eyebrow="Spiritual Training Regimen · Video" data-title="Your Spirit Doesn&rsquo;t Get Stronger. So What Does?" data-desc="We train our minds and bodies, but how much time do we spend developing our connection to spirit?||Your spirit isn&rsquo;t something you make stronger. It&rsquo;s something you learn to access more deeply.||You don&rsquo;t need an elaborate routine. Start with one practice, give it time, and discover what works for you." style="cursor:pointer;">
+            <div class="exp-card-media"><img src="https://img.youtube.com/vi/7XL8yWVfOyU/hqdefault.jpg" alt="" loading="lazy"><span class="exp-play" aria-hidden="true"></span></div>
+            <div class="exp-card-body">
               <h3>Your Spirit Doesn&rsquo;t Get Stronger. So What Does?</h3>
               <p>The four practices at the heart of the regimen: yoga, breathwork, meditation, and vision writing.</p>
-              <div class="exp-reg-action"><span>Watch Now</span><span aria-hidden="true">→</span></div>
+              <div class="exp-card-watch"><span class="exp-card-watch-label"><span class="exp-card-watch-icon" aria-hidden="true"></span>Watch Now</span><span class="exp-card-watch-arrow" aria-hidden="true">→</span></div>
             </div>
           </div>
-          <div class="exp-reg-tile exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Read: Stretch, Breathe, Then Meditate" data-template="tmplRegOrder" data-eyebrow="Spiritual Training Regimen · Post" data-title="Stretch, Breathe, Then Meditate">
-            <div class="exp-reg-media exp-reg-quote">&ldquo;The order matters.&rdquo;</div>
-            <div class="exp-reg-body">
-              <span class="exp-reg-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15h5M9.5 18h3"/></svg>Post · 2 min read</span>
+          <div class="exp-card exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Read: Stretch, Breathe, Then Meditate" data-template="tmplRegOrder" data-eyebrow="Spiritual Training Regimen · Post" data-title="Stretch, Breathe, Then Meditate" style="cursor:pointer;">
+            <div class="exp-card-media"><img src="assets/media/breath-practice.png" alt="" loading="lazy"></div>
+            <div class="exp-card-body">
               <h3>Stretch, Breathe, Then Meditate</h3>
               <p>Why going straight into meditation isn&rsquo;t always the easiest way to quiet your mind.</p>
-              <div class="exp-reg-action"><span>Read the Post</span><span aria-hidden="true">→</span></div>
+              <div class="exp-card-watch exp-card-watch--read"><span class="exp-card-watch-label"><span class="exp-card-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 16h5"/></svg></span>Read the Post</span><span class="exp-card-watch-arrow" aria-hidden="true">→</span></div>
             </div>
           </div>
-          <div class="exp-reg-tile exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Play: Secret to Making Your Spiritual Practice Stick" data-youtube="aPIKsw7UKxw" data-eyebrow="Spiritual Training Regimen · Video" data-title="Secret to Making Your Spiritual Practice Stick" data-desc="Real growth doesn&rsquo;t always come with a sudden breakthrough. Sometimes it&rsquo;s the small, consistent moments of practice that gradually change how you experience life.||Choose a minimum amount of practice you can realistically maintain, keep making those deposits, and build from there.||What&rsquo;s your daily minimum?">
-            <div class="exp-reg-media"><img src="https://img.youtube.com/vi/aPIKsw7UKxw/hqdefault.jpg" alt="" loading="lazy"><span class="exp-play" aria-hidden="true"></span></div>
-            <div class="exp-reg-body">
-              <span class="exp-reg-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg>Video · 1 min</span>
+          <div class="exp-card exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Play: Secret to Making Your Spiritual Practice Stick" data-youtube="aPIKsw7UKxw" data-eyebrow="Spiritual Training Regimen · Video" data-title="Secret to Making Your Spiritual Practice Stick" data-desc="Real growth doesn&rsquo;t always come with a sudden breakthrough. Sometimes it&rsquo;s the small, consistent moments of practice that gradually change how you experience life.||Choose a minimum amount of practice you can realistically maintain, keep making those deposits, and build from there.||What&rsquo;s your daily minimum?" style="cursor:pointer;">
+            <div class="exp-card-media"><img src="https://img.youtube.com/vi/aPIKsw7UKxw/hqdefault.jpg" alt="" loading="lazy"><span class="exp-play" aria-hidden="true"></span></div>
+            <div class="exp-card-body">
               <h3>Secret to Making Your Spiritual Practice Stick</h3>
               <p>Pick a daily minimum you can keep, even on busy days, and keep making deposits.</p>
-              <div class="exp-reg-action"><span>Watch Now</span><span aria-hidden="true">→</span></div>
+              <div class="exp-card-watch"><span class="exp-card-watch-label"><span class="exp-card-watch-icon" aria-hidden="true"></span>Watch Now</span><span class="exp-card-watch-arrow" aria-hidden="true">→</span></div>
             </div>
           </div>
-          <div class="exp-reg-tile exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Read: Give Your Spirit 15 Minutes" data-template="tmplRegFifteen" data-eyebrow="Spiritual Training Regimen · Post" data-title="Give Your Spirit 15 Minutes">
-            <div class="exp-reg-media exp-reg-quote">&ldquo;You don&rsquo;t have to do this. You get to do this.&rdquo;</div>
-            <div class="exp-reg-body">
-              <span class="exp-reg-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15h5M9.5 18h3"/></svg>Post · 2 min read</span>
+          <div class="exp-card exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Read: Give Your Spirit 15 Minutes" data-template="tmplRegFifteen" data-eyebrow="Spiritual Training Regimen · Post" data-title="Give Your Spirit 15 Minutes" style="cursor:pointer;">
+            <div class="exp-card-media"><img src="assets/media/recognition-intro.jpg" alt="" loading="lazy"></div>
+            <div class="exp-card-body">
               <h3>Give Your Spirit 15 Minutes</h3>
               <p>Spiritual practice often gets whatever time is left. A small, daily way to change that.</p>
-              <div class="exp-reg-action"><span>Read the Post</span><span aria-hidden="true">→</span></div>
+              <div class="exp-card-watch exp-card-watch--read"><span class="exp-card-watch-label"><span class="exp-card-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 16h5"/></svg></span>Read the Post</span><span class="exp-card-watch-arrow" aria-hidden="true">→</span></div>
             </div>
           </div>
         </div>
