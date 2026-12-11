@@ -106,7 +106,54 @@
     .exp-training .exp-soon-section > p { color:rgba(248,240,221,.82); }
     .exp-training .exp-soon-tile { color:rgba(248,240,221,.62); border-color:rgba(217,168,105,.35); }
     .exp-training .exp-soon-icon { color:var(--ochre-light); opacity:.9; }
+    /* Regimen tiles: videos + posts, alternating */
+    .exp-reg-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin:48px auto 0; width:min(1180px,100%); }
+    .exp-reg-tile {
+      display:flex; flex-direction:column; text-align:left; cursor:pointer;
+      background:rgba(13,10,7,.58); border:1px solid rgba(217,168,105,.28);
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+      transition:border-color .3s ease, transform .4s var(--ease), background .3s ease;
+    }
+    .exp-reg-tile:focus-visible { outline:2px solid var(--ochre-light); outline-offset:3px; }
+    .exp-reg-media { position:relative; aspect-ratio:16/9; overflow:hidden; background:#000; }
+    .exp-reg-media img { width:100%; height:100%; object-fit:cover; filter:saturate(.82) sepia(.06) brightness(.82); transition:transform .6s var(--ease), filter .4s ease; }
+    .exp-reg-media .exp-play { width:48px; height:48px; }
+    .exp-reg-media .exp-play::after { border-width:7px 0 7px 11px; margin-left:3px; }
+    .exp-reg-quote {
+      display:flex; align-items:center; justify-content:center; padding:18px 22px;
+      background:linear-gradient(160deg, var(--paper-light) 0%, var(--paper) 100%);
+      font-family:var(--serif); font-style:italic; font-weight:500; font-size:1.22rem; line-height:1.3;
+      color:var(--ochre); text-align:center;
+    }
+    .exp-reg-body { display:flex; flex:1; flex-direction:column; gap:8px; padding:18px 18px 20px; }
+    .exp-reg-kind {
+      display:inline-flex; align-items:center; gap:7px;
+      font-family:var(--display); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ochre-light);
+    }
+    .exp-reg-kind svg { width:13px; height:13px; }
+    .exp-reg-body h3 { font-size:1.16rem; line-height:1.28; color:#f8f0dd; transition:color .3s ease; }
+    .exp-reg-body p { font-size:.98rem; line-height:1.45; color:rgba(248,240,221,.72); }
+    .exp-reg-action {
+      margin-top:auto; padding-top:12px; display:flex; justify-content:space-between; align-items:center;
+      font-family:var(--display); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:#f8f0dd;
+    }
+    .exp-reg-action span:last-child { color:var(--ochre-light); transition:transform .25s ease; }
+    @media (hover:hover) {
+      .exp-reg-tile:hover { border-color:rgba(217,168,105,.6); background:rgba(13,10,7,.7); transform:translateY(-3px); }
+      .exp-reg-tile:hover .exp-reg-media img { transform:scale(1.045); filter:saturate(.92) brightness(.92); }
+      .exp-reg-tile:hover .exp-play { transform:scale(1.08); background:#fff; }
+      .exp-reg-tile:hover h3 { color:var(--ochre-light); }
+      .exp-reg-tile:hover .exp-reg-action span:last-child { transform:translateX(4px); }
+    }
+    .exp-tree-modal-desc .exp-tree-modal-source { margin-top:1.6em; padding-top:1.1em; border-top:1px solid var(--line); font-size:1rem; color:var(--muted); }
+    .exp-tree-modal-desc .exp-tree-modal-source a { color:var(--ochre); text-decoration:underline; text-underline-offset:3px; }
+    .exp-tree-modal-dialog.is-post { width:min(680px,100%); }
+    .exp-tree-modal-dialog.is-post .exp-tree-modal-body { padding-top:clamp(56px,7vw,72px); }
+    @media (max-width:1080px) { .exp-reg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:760px) {
+      .exp-reg-grid { grid-template-columns:1fr; gap:14px; margin-top:34px; }
+      .exp-reg-body p { font-size:1.08rem; }
+      .exp-reg-quote { aspect-ratio:auto; padding:34px 22px; }
       .exp-soon-grid { grid-template-columns:1fr; gap:12px; margin-top:32px; }
       .exp-soon-tile { aspect-ratio:auto; flex-direction:row; padding:16px 18px; }
       .exp-soon-section > p { font-size:1.16rem; }
@@ -1119,42 +1166,51 @@
       </div>
     </section>
 
-    <!-- 5b. SPIRITUAL TRAINING REGIMEN — coming soon -->
+    <!-- 5b. SPIRITUAL TRAINING REGIMEN — videos + posts (posts open in #treeModal from <template>s below) -->
     <section class="exp-section exp-training" id="training-regimen" aria-labelledby="trainingRegimenTitle" style="background-image:url('assets/media/training-regimen.png');">
       <div class="exp-training-scrim" aria-hidden="true"></div>
-      <div class="exp-inner exp-soon-section">
-        <span class="exp-badge text-reveal">Coming Soon</span>
-        <h2 id="trainingRegimenTitle" class="text-reveal">Spiritual Training Regimen</h2>
-        <p class="text-reveal">A structured practice for building presence, discipline, and inner steadiness — the way you'd train a muscle. This section is taking shape as a series of guided videos and posts.</p>
-        <div class="exp-soon-grid text-reveal">
-          <div class="exp-soon-tile">
-            <span class="exp-soon-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/>
-              </svg>
-            </span>
-            <span>Video</span>
+      <div class="exp-inner">
+        <div class="exp-soon-section">
+          <span class="exp-badge text-reveal">Videos &amp; Posts</span>
+          <h2 id="trainingRegimenTitle" class="text-reveal">Spiritual Training Regimen</h2>
+          <p class="text-reveal">A structured practice for building presence, discipline, and inner steadiness — the way you'd train a muscle. Start with one practice, give it time, and discover what works for you.</p>
+        </div>
+        <div class="exp-reg-grid">
+          <div class="exp-reg-tile exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Play: Your Spirit Doesn&rsquo;t Get Stronger. So What Does?" data-youtube="7XL8yWVfOyU" data-eyebrow="Spiritual Training Regimen · Video" data-title="Your Spirit Doesn&rsquo;t Get Stronger. So What Does?" data-desc="We train our minds and bodies, but how much time do we spend developing our connection to spirit?||Your spirit isn&rsquo;t something you make stronger. It&rsquo;s something you learn to access more deeply.||You don&rsquo;t need an elaborate routine. Start with one practice, give it time, and discover what works for you.">
+            <div class="exp-reg-media"><img src="https://img.youtube.com/vi/7XL8yWVfOyU/hqdefault.jpg" alt="" loading="lazy"><span class="exp-play" aria-hidden="true"></span></div>
+            <div class="exp-reg-body">
+              <span class="exp-reg-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg>Video · 11 min</span>
+              <h3>Your Spirit Doesn&rsquo;t Get Stronger. So What Does?</h3>
+              <p>The four practices at the heart of the regimen: yoga, breathwork, meditation, and vision writing.</p>
+              <div class="exp-reg-action"><span>Watch Now</span><span aria-hidden="true">→</span></div>
+            </div>
           </div>
-          <div class="exp-soon-tile">
-            <span class="exp-soon-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 3h7l4 4v14H7z"/>
-                <path d="M14 3v4h4"/>
-                <path d="M9.5 12h5M9.5 15h5M9.5 18h3"/>
-              </svg>
-            </span>
-            <span>Post</span>
+          <div class="exp-reg-tile exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Read: Stretch, Breathe, Then Meditate" data-template="tmplRegOrder" data-eyebrow="Spiritual Training Regimen · Post" data-title="Stretch, Breathe, Then Meditate">
+            <div class="exp-reg-media exp-reg-quote">&ldquo;The order matters.&rdquo;</div>
+            <div class="exp-reg-body">
+              <span class="exp-reg-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15h5M9.5 18h3"/></svg>Post · 2 min read</span>
+              <h3>Stretch, Breathe, Then Meditate</h3>
+              <p>Why going straight into meditation isn&rsquo;t always the easiest way to quiet your mind.</p>
+              <div class="exp-reg-action"><span>Read the Post</span><span aria-hidden="true">→</span></div>
+            </div>
           </div>
-          <div class="exp-soon-tile">
-            <span class="exp-soon-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 3h7l4 4v14H7z"/>
-                <path d="M14 3v4h4"/>
-                <path d="M9.5 12h5M9.5 15h5M9.5 18h3"/>
-              </svg>
-            </span>
-            <span>Post</span>
+          <div class="exp-reg-tile exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Play: Secret to Making Your Spiritual Practice Stick" data-youtube="aPIKsw7UKxw" data-eyebrow="Spiritual Training Regimen · Video" data-title="Secret to Making Your Spiritual Practice Stick" data-desc="Real growth doesn&rsquo;t always come with a sudden breakthrough. Sometimes it&rsquo;s the small, consistent moments of practice that gradually change how you experience life.||Choose a minimum amount of practice you can realistically maintain, keep making those deposits, and build from there.||What&rsquo;s your daily minimum?">
+            <div class="exp-reg-media"><img src="https://img.youtube.com/vi/aPIKsw7UKxw/hqdefault.jpg" alt="" loading="lazy"><span class="exp-play" aria-hidden="true"></span></div>
+            <div class="exp-reg-body">
+              <span class="exp-reg-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg>Video · 1 min</span>
+              <h3>Secret to Making Your Spiritual Practice Stick</h3>
+              <p>Pick a daily minimum you can keep, even on busy days, and keep making deposits.</p>
+              <div class="exp-reg-action"><span>Watch Now</span><span aria-hidden="true">→</span></div>
+            </div>
+          </div>
+          <div class="exp-reg-tile exp-reg-open text-reveal" tabindex="0" role="button" aria-label="Read: Give Your Spirit 15 Minutes" data-template="tmplRegFifteen" data-eyebrow="Spiritual Training Regimen · Post" data-title="Give Your Spirit 15 Minutes">
+            <div class="exp-reg-media exp-reg-quote">&ldquo;You don&rsquo;t have to do this. You get to do this.&rdquo;</div>
+            <div class="exp-reg-body">
+              <span class="exp-reg-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15h5M9.5 18h3"/></svg>Post · 2 min read</span>
+              <h3>Give Your Spirit 15 Minutes</h3>
+              <p>Spiritual practice often gets whatever time is left. A small, daily way to change that.</p>
+              <div class="exp-reg-action"><span>Read the Post</span><span aria-hidden="true">→</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1327,6 +1383,26 @@
     </div>
   </div>
 
+  <!-- Spiritual Training Regimen posts (Kurt's words, from his videos) -->
+  <template id="tmplRegOrder">
+    <p>Going straight into meditation isn&rsquo;t always the easiest way to quiet your mind.</p>
+    <p>What I found to be most effective is to start with some yoga or stretching. You bring the tension out of your body, and that makes it easier to relax into your breathwork. Yoga means to yoke or unite. It goes beyond the physical poses into bringing your mind, body, and your spirit all together.</p>
+    <p>Then I move into breathwork. For me, it&rsquo;s my favorite spiritual practice and the most important thing I do every day for myself. The beauty of breathwork is how easy it is to get started. You don&rsquo;t need the focus of meditation or the grace of yoga. You just need your breath. It allows you to ground yourself, relieve stress, and quiet your mind.</p>
+    <p>By the time you move into meditation, it&rsquo;s much easier to sit still and go deeper into that space between your thoughts.</p>
+    <p>The order matters.</p>
+    <h4>Sit With This</h4>
+    <p>Do you have a routine that helps you get into a deeper state of meditation?</p>
+    <p class="exp-tree-modal-source">From Kurt&rsquo;s short <a href="https://www.youtube.com/shorts/ri95hGzuDQ4" target="_blank" rel="noopener">How to Quiet Your Mind and Connect With Spirit</a> and the full teaching <a href="https://www.youtube.com/watch?v=7XL8yWVfOyU" target="_blank" rel="noopener">Your Spirit Doesn&rsquo;t Get Stronger. So What Does?</a></p>
+  </template>
+  <template id="tmplRegFifteen">
+    <p>We make time for the things we enjoy. Spiritual practice often gets whatever time is left, if any.</p>
+    <p>Figure out how much time you can actually invest in yourself every day. Maybe it&rsquo;s 10 minutes, maybe it&rsquo;s an hour. You don&rsquo;t need some elaborate routine, even if you choose only one or two things. The important part is finding something you can keep coming back to over and over.</p>
+    <p>Try giving your spirit 15 minutes before the next episode. Stick with one practice and pay attention to whether it changes how you feel and show up in everyday life.</p>
+    <p>Eventually, you&rsquo;re not doing these practices because you think you should. You&rsquo;re doing them because you actually feel better. You begin looking forward to that time with yourself. You don&rsquo;t have to do this. You get to do this.</p>
+    <h4>Sit With This</h4>
+    <p>What usually gets in the way of making time for your spiritual practice?</p>
+    <p class="exp-tree-modal-source">From Kurt&rsquo;s short <a href="https://www.youtube.com/shorts/uecfRHQvrew" target="_blank" rel="noopener">What 15 Minutes of Spiritual Practice Can Change</a> and the full teaching <a href="https://www.youtube.com/watch?v=7XL8yWVfOyU" target="_blank" rel="noopener">Your Spirit Doesn&rsquo;t Get Stronger. So What Does?</a></p>
+  </template>
   <template id="tmplTrunk">
     <p>The full trunk contains four categories. People do not need to begin all four at once.</p>
     <p>Breath is the default first practice. Vision Writing is the second major anchor. Awareness and Body Integration deepen gradually.</p>
@@ -1427,7 +1503,7 @@
         media.innerHTML = '';
         media.appendChild(iframe);
       };
-      document.querySelectorAll('[data-youtube]:not(.exp-tree-node):not(#watchBlueprintBtn)').forEach(box => {
+      document.querySelectorAll('[data-youtube]:not(.exp-tree-node):not(#watchBlueprintBtn):not(.exp-reg-open)').forEach(box => {
         box.addEventListener('click', () => playFacade(box));
         box.addEventListener('keydown', e => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playFacade(box); }
@@ -1461,8 +1537,9 @@
 
         const openTreeModal = (trigger) => {
           const id = trigger.dataset.youtube;
-          if (!id) return;
+          if (!id && !trigger.dataset.template) return;
           lastTreeTrigger = trigger;
+          treeModal.querySelector('.exp-tree-modal-dialog').classList.toggle('is-post', !id);
           const start = trigger.dataset.start ? `&start=${trigger.dataset.start}` : '';
           const iframe = document.createElement('iframe');
           iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1${start}`;
@@ -1471,7 +1548,8 @@
           iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
           iframe.allowFullscreen = true;
           modalMedia.innerHTML = '';
-          modalMedia.appendChild(iframe);
+          if (id) modalMedia.appendChild(iframe);
+          modalMedia.style.display = id ? '' : 'none';
           modalEyebrow.textContent = trigger.dataset.eyebrow || '';
           modalEyebrow.style.display = trigger.dataset.eyebrow ? '' : 'none';
           modalTitle.textContent = trigger.dataset.title || '';
@@ -1506,8 +1584,13 @@
           lastTreeTrigger?.focus();
         };
 
-        document.querySelectorAll('.exp-tree-node[data-youtube], #watchBlueprintBtn').forEach(node => {
+        document.querySelectorAll('.exp-tree-node[data-youtube], #watchBlueprintBtn, .exp-reg-open').forEach(node => {
           node.addEventListener('click', () => openTreeModal(node));
+        });
+        document.querySelectorAll('.exp-reg-open').forEach(tile => {
+          tile.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTreeModal(tile); }
+          });
         });
         treeModal.querySelectorAll('[data-modal-dismiss]').forEach(el => el.addEventListener('click', closeTreeModal));
         document.addEventListener('keydown', e => {
