@@ -1469,7 +1469,7 @@
   <!-- ===== YouTube Live announcement (Option C: strip above) ===== -->
   <style>
     :root{--lv-strip-h:0px}
-    .lv-strip{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px clamp(18px,2.4vw,34px);padding:11px clamp(22px,6vw,92px);background:var(--paper);border-bottom:1px solid rgba(149,102,44,.45);color:var(--ink)}
+    .lv-strip{position:fixed;top:0;left:0;right:0;z-index:101;transition:box-shadow .3s var(--ease);display:flex;align-items:center;justify-content:center;gap:10px clamp(18px,2.4vw,34px);padding:11px clamp(22px,6vw,92px);background:var(--paper);border-bottom:1px solid rgba(149,102,44,.45);color:var(--ink)}
     .lv-strip-text{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;gap:2px 18px;min-width:0}
     .lv-strip .lv-eyebrow{font-size:.68rem;letter-spacing:.16em;white-space:nowrap}
     .lv-strip .lv-eyebrow i{display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#c2412f;vertical-align:1px;animation:lvPulse 2.4s ease-in-out infinite}
@@ -1477,7 +1477,14 @@
     .lv-strip .lv-btn{flex:0 0 auto;padding:8px 18px;font-size:.64rem;color:#fff;background:var(--ochre)}
     .lv-strip .lv-btn:hover{background:transparent;color:var(--ochre)}
     .lv-strip .lv-short{display:none}
+    .lv-strip.is-stuck{box-shadow:0 10px 26px rgba(36,27,20,.10)}
+    /* The strip stays pinned at the top; everything that sits under the fixed header moves down by the strip's height */
+    body{padding-top:var(--lv-strip-h)}
+    .site-header{top:var(--lv-strip-h)}
     .hero-invitation{height:calc(100svh - var(--lv-strip-h))}
+    section{scroll-margin-top:calc(var(--header-height) + var(--lv-strip-h))}
+    .journey-visual{top:calc(var(--header-height) + var(--lv-strip-h) + 38px)}
+    .map-visual{top:calc(var(--header-height) + var(--lv-strip-h) + 28px);height:calc(100svh - var(--header-height) - var(--lv-strip-h) - 56px)}
     @keyframes lvPulse{50%{opacity:.35}}
     @media(max-width:760px){
       .lv-strip{justify-content:space-between;gap:12px;padding:10px 16px}
@@ -1509,7 +1516,8 @@
     (function () {
       var strip = document.getElementById('liveStrip');
       function sync() { document.documentElement.style.setProperty('--lv-strip-h', strip.offsetHeight + 'px'); }
-      sync(); window.addEventListener('resize', sync);
+      function stuck() { strip.classList.toggle('is-stuck', window.scrollY > 4); }
+      sync(); stuck(); window.addEventListener('resize', sync); window.addEventListener('scroll', stuck, { passive: true });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
     })();
   </script>
