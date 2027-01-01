@@ -1453,11 +1453,6 @@
   <link rel="preload" href="assets/media/hero-background.mp4" as="video" type="video/mp4" fetchpriority="high">
   <meta name="robots" content="noindex, nofollow">
   <style id="live-preview-css">
-    /* ---------- Preview label (only on these preview pages, not part of the design) ---------- */
-    .lvx-pill{position:fixed;left:16px;bottom:16px;z-index:100000;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:calc(100vw - 32px);padding:10px 16px;background:rgba(36,27,20,.92);color:#f4ecde;font:500 13px/1.4 Georgia,serif;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-    .lvx-pill b{font-family:var(--display);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#e7c58c}
-    .lvx-pill a,.lvx-pill button{color:#f4ecde;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
-    @media(max-width:760px){.lvx-pill{border-radius:14px;bottom:10px;left:10px;max-width:calc(100vw - 20px);font-size:12px}}
 
     /* ---------- Shared type for the announcement ---------- */
     .lv-eyebrow{display:block;font-family:var(--display);font-size:.7rem;font-weight:500;letter-spacing:.2em;line-height:1.65;text-transform:uppercase;color:var(--ochre)}
@@ -2029,13 +2024,10 @@
       }
       pop.addEventListener('click', function (e) { if (e.target.closest('[data-lvp-close]')) close(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
-      window.lvpOpen = open;
       // Preview: opens 2 seconds after the page loads, every time (the real one would show once per day).
       setTimeout(open, 2000);
     })();
   </script>
 
-
-  <div class="lvx-pill"><b>Preview · Option B</b><span>Pop-up 2s after the page opens</span><button type="button" onclick="lvpOpen()">Show it again</button><a href="live-option-a.html">See Option A</a><a href="live-options.html">All options</a></div>
 </body>
 </html>
