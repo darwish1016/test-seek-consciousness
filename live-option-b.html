@@ -1959,7 +1959,8 @@
     .lvp{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
     .lvp[hidden]{display:none}
     .lvp-overlay{position:absolute;inset:0;background:rgba(13,9,5,.62);animation:lvpFade .4s var(--ease) both}
-    .lvp-card{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(940px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#f6efe3;border:1px solid rgba(149,102,44,.42);box-shadow:0 40px 90px rgba(13,9,5,.35);animation:lvpUp .5s var(--ease) both}
+    .lvp-box{position:relative;width:min(940px,100%)}
+    .lvp-card{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;max-height:calc(100svh - 32px);overflow:auto;background:#f6efe3;border:1px solid rgba(149,102,44,.42);box-shadow:0 40px 90px rgba(13,9,5,.35);animation:lvpUp .5s var(--ease) both}
     .lvp-media{display:flex;align-items:center;background:var(--paper)}
     .lvp-media img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
     .lvp-copy{display:flex;flex-direction:column;justify-content:center;padding:36px 40px 36px 36px}
@@ -1971,14 +1972,16 @@
     .lvp .lv-rem{font-size:1.05rem;margin-top:12px}
     .lvp .lv-btn{align-self:flex-start;margin-top:18px;padding:16px 32px;background:var(--ochre);color:#fff}
     .lvp .lv-btn:hover{background:transparent;color:var(--ochre)}
-    .lvp-x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(246,239,227,.92);color:var(--ink);font:400 26px/1 Georgia,serif;cursor:pointer;transition:color .2s}
+    .lvp-x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(246,239,227,.92);color:var(--ink);font:400 26px/1 Georgia,serif;cursor:pointer;transition:color .2s;animation:lvpUp .5s var(--ease) both}
     .lvp-x:hover{color:var(--ochre)}
     @keyframes lvpFade{from{opacity:0}}
     @keyframes lvpUp{from{opacity:0;transform:translateY(20px)}}
-    @media(max-width:1024px){.lvp-card{grid-template-columns:1fr;width:min(600px,90vw)}.lvp-copy{padding:30px 32px 32px}}
+    @media(max-width:1024px){.lvp-box{width:min(600px,90vw);margin-top:50px}.lvp-card{grid-template-columns:1fr;max-height:calc(100svh - 82px)}.lvp-copy{padding:30px 32px 32px}.lvp-x{top:-50px;right:0}}
     @media(max-width:760px){
       .lvp{padding:12px}
-      .lvp-card{width:92vw;max-height:calc(100svh - 24px)}
+      .lvp-box{width:92vw;margin-top:48px}
+      .lvp-card{max-height:calc(100svh - 72px)}
+      .lvp-x{top:-48px;width:38px;height:38px}
       .lvp-copy{padding:20px 20px 22px}
       .lvp .lv-title{font-size:1.38rem}
       .lvp .lv-date{font-size:1.12rem;margin-bottom:12px}
@@ -1990,8 +1993,9 @@
   </style>
   <div class="lvp" id="livePopup" role="dialog" aria-modal="true" aria-labelledby="livePopupTitle" hidden>
     <div class="lvp-overlay" data-lvp-close></div>
+    <div class="lvp-box">
+    <button class="lvp-x" type="button" aria-label="Close" data-lvp-close>×</button>
     <div class="lvp-card">
-      <button class="lvp-x" type="button" aria-label="Close" data-lvp-close>×</button>
       <a class="lvp-media" href="https://www.youtube.com/live/bAKDmjBRDJQ" target="_blank" rel="noopener noreferrer" aria-label="Open the live on YouTube">
         <img src="https://i.ytimg.com/vi/bAKDmjBRDJQ/maxresdefault.jpg" alt="A Deeper Connection With Yourself in 2027 – YouTube Live, Saturday January 2, 9 a.m. Central" width="1280" height="720">
       </a>
@@ -2006,6 +2010,7 @@
         <p class="lv-rem">Tap “Notify me” on YouTube for a reminder.</p>
         <a class="lv-btn" href="https://www.youtube.com/live/bAKDmjBRDJQ" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">→</span></a>
       </div>
+    </div>
     </div>
   </div>
   <script>
